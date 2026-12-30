@@ -2,6 +2,7 @@
 #include "game.h"
 #include "game_storage.h"
 #include <algorithm>
+#include <initializer_list>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
