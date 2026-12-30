@@ -347,9 +347,7 @@ void radar(bool full){
 void hud(){
     radar(false);
     text(6,5,px>2440&&py< -1625&&py> -1715?"GROVE STREET":"LOS SANTOS",gold);
-#ifdef SA_WITH_AUDIO
-    if(fps){text(183,5,"FPS");number(205,5,fps,2);}
-#endif
+if(fps){text(183,5,"FPS");number(205,5,fps,2);}
     if(driving){
         number(183,120,int(fabsf(speed)*3.6f),3);text(204,120,"KM/H",green);
     }else if(range(carX,carY)<sq(6)){
@@ -358,7 +356,7 @@ void hud(){
     if(won){
         text(65,41,"RUN CLEAR",green,2);
         number(88,62,int(elapsed),3);text(111,62,"SECONDS");
-        text(77,75,"R  NEW RUN");
+        text(67,75,"UP+DN RESET");
     }else if(driving||stage){
         Point q=route[stage];float d=sqrtf(range(q.x,q.y));
         text(6,17,"GATE");number(36,17,stage+1,1,gold);text(43,17,"/7");
