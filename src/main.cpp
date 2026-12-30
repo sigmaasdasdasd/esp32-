@@ -32,7 +32,9 @@ unsigned controls(){
 }
 void setup(){
  Serial.begin(115200);pinMode(TFT_CS,OUTPUT);pinMode(SD_CS,OUTPUT);digitalWrite(TFT_CS,HIGH);digitalWrite(SD_CS,HIGH);
- for(int p:{UP,DOWN,OK,BACK,JSW})pinMode(p,INPUT_PULLUP);analogReadResolution(12);
+ pinMode(UP,INPUT_PULLUP); pinMode(DOWN,INPUT_PULLUP);
+ pinMode(OK,INPUT_PULLUP); pinMode(BACK,INPUT_PULLUP);
+ pinMode(JSW,INPUT_PULLUP); analogReadResolution(12);
  SPI.begin(SCK_PIN,SD_MISO,MOSI_PIN);tft.initR(INITR_BLACKTAB);tft.setRotation(1);tft.fillScreen(ST77XX_BLACK);
  tft.setTextColor(ST77XX_WHITE);tft.setCursor(4,4);tft.println("SA-ADV ESP32");tft.println("SD init...");
  if(!SD.begin(SD_CS,SPI,10000000)){tft.setTextColor(ST77XX_RED);tft.println("SD ERROR");while(true)delay(100);}
